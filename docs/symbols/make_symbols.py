@@ -8,9 +8,16 @@ between the markers
 
     <!-- symbols:start -->  ...  <!-- symbols:end -->
 
-are then regenerated to show them.  Each image is padded to equal height
-above and below its math baseline and carries align="middle", so its baseline
-sits on the baseline of the surrounding text.
+are then regenerated to show them.
+
+Alignment.  Every image carries align="middle", which centers it on the
+baseline of the surrounding text.  A formula inside a sentence is therefore
+padded to equal height above and below its math baseline.  Table cells are
+centered vertically, each on its own, so a symbol is padded unequally: its
+baseline lies below the image center by just the amount that puts it level
+with the baseline of the text in the neighboring cell.  The amount follows
+from the descender room of GitHub's text line (DESCENT) and from the tallest
+inline formula of that row; formula heights are measured in a first pass.
 
 Requires pdflatex and pdftocairo on the PATH.
 Usage, from the repository root:  python docs/symbols/make_symbols.py
@@ -27,6 +34,8 @@ README = next(p for p in (ROOT / "ReadMe.md", ROOT / "README.md") if p.exists())
 
 SCALE = 1.8  # 10 pt paper glyphs -> 18 px, the size of GitHub's 16 px text
 THEMES = {"light": "#1f2328", "dark": "#e6edf3"}  # GitHub's default text colors
+PAD = 1.5      # px of room above and below the ink of each formula
+DESCENT = 6.0  # px from the baseline to the bottom of GitHub's 16/24 px text line
 
 # (id, symbol, meaning) in the paper's notation; $...$ in a meaning is math.
 GROUPS = [
@@ -92,15 +101,13 @@ PREAMBLE = r"""\documentclass[10pt,multi=sym,border={1pt 0pt}]{standalone}
 \newcommand{\Ker}{\ker}
 \newcommand{\Hess}{\mathrm{Hess}}
 \DeclareMathOperator{\rank}{rank}
-% one formula per page, scaled, with equal room above and below its baseline
+% one formula per page, scaled, with \symU above and \symL below its baseline
 \newsavebox{\symbox}
-\newlength{\symext}
+\newcommand{\symset}[3]{\gdef\symid{#1}\gdef\symU{#2}\gdef\symL{#3}}
 \newcommand{\finishsym}{%
   \sbox{\symbox}{\scalebox{@SCALE@}{\usebox{\symbox}}}%
-  \setlength{\symext}{\ht\symbox}%
-  \ifdim\dp\symbox>\symext \setlength{\symext}{\dp\symbox}\fi
-  \addtolength{\symext}{1.5pt}%
-  \rule[-\symext]{0pt}{2\symext}\usebox{\symbox}}
+  \typeout{SYMDIM \symid\space\the\ht\symbox\space\the\dp\symbox}%
+  \rule[-\symL pt]{0pt}{\dimexpr\symU pt+\symL pt\relax}\usebox{\symbox}}
 \newenvironment{sym}{\begin{lrbox}{\symbox}$}{$\end{lrbox}\finishsym}
 \begin{document}
 """
@@ -118,6 +125,39 @@ def formulas():
     return out
 
 
+def typeset(tmp, items, geometry):
+    """Typeset items as pages of symbols.pdf; return {id: (height, depth)}."""
+    body = "".join(f"\\symset{{{fid}}}{{{geometry.get(fid, (0, 0))[0]:.3f}}}"
+                   f"{{{geometry.get(fid, (0, 0))[1]:.3f}}}"
+                   f"\\begin{{sym}}{latex}\\end{{sym}}\n" for fid, latex in items)
+    (tmp / "symbols.tex").write_text(PREAMBLE.replace("@SCALE@", str(SCALE)) + body
+                                     + "\\end{document}\n", encoding="utf-8")
+    subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "symbols.tex"],
+                   cwd=tmp, check=True, stdout=subprocess.DEVNULL)
+    log = (tmp / "symbols.log").read_text(encoding="latin-1")
+    dims = re.findall(r"SYMDIM (\S+) ([\d.]+)pt ([\d.]+)pt", log)
+    return {fid: (float(h), float(d)) for fid, h, d in dims}
+
+
+def layout(dims):
+    """Room above and below the baseline of every image, as {id: (up, down)}."""
+    geometry = {}
+    for _, rows in GROUPS:
+        for sid, _, meaning in rows:
+            inline = [f"{sid}m{j}" for j in range(1, len(MATH.findall(meaning)) + 1)]
+            for fid in inline:
+                half = max(dims[fid]) + PAD
+                geometry[fid] = (half, half)
+            low = max([DESCENT] + [geometry[fid][1] for fid in inline])
+            h, d = dims[sid]
+            # image of height T, centered on the cell's text baseline, with its
+            # math baseline (T/2 - low)/2 below its center
+            T = max(4 / 3 * (h + PAD + low / 2), 4 * (d + PAD - low / 2), 2 * low)
+            shift = (T / 2 - low) / 2
+            geometry[sid] = (T / 2 + shift, T / 2 - shift)
+    return geometry
+
+
 def build_svgs(items):
     dirs = {theme: HERE / theme for theme in THEMES}
     for d in dirs.values():
@@ -126,11 +166,8 @@ def build_svgs(items):
             old.unlink()
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
-        body = "".join(f"\\begin{{sym}}{latex}\\end{{sym}}\n" for _, latex in items)
-        (tmp / "symbols.tex").write_text(PREAMBLE.replace("@SCALE@", str(SCALE)) + body
-                                         + "\\end{document}\n", encoding="utf-8")
-        subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "symbols.tex"],
-                       cwd=tmp, check=True, stdout=subprocess.DEVNULL)
+        geometry = layout(typeset(tmp, items, {}))
+        typeset(tmp, items, geometry)
         for page, (fid, _) in enumerate(items, start=1):
             svg = tmp / f"{fid}.svg"
             subprocess.run(["pdftocairo", "-svg", "-f", str(page), "-l", str(page),
@@ -141,6 +178,7 @@ def build_svgs(items):
             for theme, color in THEMES.items():
                 (dirs[theme] / svg.name).write_text(black.replace("rgb(0%, 0%, 0%)", color),
                                                     encoding="utf-8", newline="\n")
+    return geometry
 
 
 def image(fid, latex):
@@ -171,5 +209,6 @@ def update_readme():
 
 
 if __name__ == "__main__":
-    build_svgs(formulas())
+    for fid, (up, down) in build_svgs(formulas()).items():
+        print(f"{fid:6s} up {up:5.1f}  down {down:5.1f}")
     update_readme()
