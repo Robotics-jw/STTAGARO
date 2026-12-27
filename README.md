@@ -21,7 +21,7 @@ Abbreviations: SMM, self-motion manifold; STESMM, stratified time-extended self-
 | $\mathcal{Q}_{\mathrm{adm}}$ | admissible set imposed by the joint limits |
 | $f,\ \mathbf{J}(\boldsymbol{q})$ | forward kinematics map and its Jacobian |
 | $\mathbf{N}(\boldsymbol{q})$ | orthonormal basis of $\ker\mathbf{J}(\boldsymbol{q})$ |
-| $L_m$ | singular variety, where $\operatorname{rank}\mathbf{J}(\boldsymbol{q})\lt m$ |
+| $L_m$ | singular variety, where $\mathrm{rank}\ \mathbf{J}(\boldsymbol{q})\lt m$ |
 | $\boldsymbol{x}(t),\ t\in[t_0,t_f]$ | task trajectory |
 | $\mathcal{O},\ \sigma_{\mathrm{safe}}$ | obstacle set and safety margin |
 | $d(\boldsymbol{q},\mathcal{O})$ | robot-body clearance |
