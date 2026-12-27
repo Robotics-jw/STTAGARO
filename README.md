@@ -40,7 +40,7 @@ Abbreviations: SMM, self-motion manifold; STESMM, stratified time-extended self-
 | $𝒞_{\mathrm{chain}}$ | geometric realization of a C-bundle chain |
 | $G=(V,E)$ | C-bundle DAG |
 | $V_{\mathrm{src}},\ V_{\mathrm{snk}}$ | source and sink C-bundle sets |
-| $𝒫,\ L$ | set of feasible C-bundle chains and their number $L=\vert 𝒫\vert$ |
+| $𝒫,\ L$ | set of feasible C-bundle chains and their number $L$ |
 
 ### Discretization
 
