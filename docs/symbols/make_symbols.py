@@ -76,7 +76,7 @@ GROUPS = [
         ("g03", r"\mathbf{M}(\boldsymbol{q}),\ \epsilon", r"mass matrix of the null-space-aligned metric and its regularization parameter"),
         ("g04", r"\mathcal{J},\ \mathcal{J}_m,\ \mathcal{J}^{*}", r"cost, manipulability cost, and near-optimal cost"),
         ("g05", r"\boldsymbol{\varphi},\ \mathbf{V},\ \mathbf{D}", r"stacked joint configurations, velocity operator, and first-difference matrix"),
-        ("g06", r"\grad\mathcal{J},\ \Hess\mathcal{J}", r"Riemannian gradient and Hessian"),
+        ("g06", r"\grad\,\mathcal{J},\ \Hess\,\mathcal{J}", r"Riemannian gradient and Hessian"),
         ("g07", r"R_x,\ \Proj_{M_{i,h}}", r"retraction and projection onto SMM branch $M_{i,h}$"),
         ("g08", r"x_\nu,\ \boldsymbol{\eta}_\nu", r"iterate $\nu$ and its step"),
         ("g09", r"\Delta,\ \Delta_\nu,\ \bar{\Delta},\ \Delta_0,\ \Delta_{\min}", r"trust-region radius (generic and at iterate $\nu$), its maximum, initial value, and minimum"),
