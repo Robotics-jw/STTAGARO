@@ -71,7 +71,7 @@ GROUPS = [
         ("d05", r"d_{\mathrm{th}},\ \omega_t", r"spatiotemporal proximity threshold and its temporal weight"),
     ]),
     ("Differential-geometric level", [
-        ("g01", r"\mathcal{N},\ \mathcal{N}^{(\ell)}", r"C-bundle chain manifold, the product of the time-ordered SMM branches $M_{i,h}$; that of chain $\ell$"),
+        ("g01", r"\mathcal{N},\ \mathcal{N}^{(\ell)}", r"C-bundle chain manifold, the product of its SMM branches $M_{i,h}$; that of chain $\ell$"),
         ("g02", r"\widetilde{\mathcal{N}}", r"enlarged domain of the convergence analysis (Section IV-E4)"),
         ("g03", r"\mathbf{M}(\boldsymbol{q}),\ \epsilon", r"mass matrix of the null-space-aligned metric and its regularization parameter"),
         ("g04", r"\mathcal{J},\ \mathcal{J}_m,\ \mathcal{J}^{*}", r"cost, manipulability cost, and near-optimal cost"),
