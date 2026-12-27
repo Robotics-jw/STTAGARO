@@ -17,30 +17,30 @@ Abbreviations: SMM, self-motion manifold; STESMM, stratified time-extended self-
 | Symbol | Meaning |
 |:--|:--|
 | $n,\ m,\ r$ | number of DOF, task dimension, and redundancy $r=n-m$ |
-| $\mathcal{Q},\ \boldsymbol{q}\in\mathbb{R}^{n}$ | configuration space and a joint configuration |
-| $\mathcal{Q}_{\mathrm{adm}}$ | admissible set imposed by the joint limits |
-| $f,\ \mathbf{J}(\boldsymbol{q})$ | forward kinematics map and its Jacobian |
-| $\mathbf{N}(\boldsymbol{q})$ | orthonormal basis of $\ker\mathbf{J}(\boldsymbol{q})$ |
-| $L_m$ | singular variety, where $\mathrm{rank}\ \mathbf{J}(\boldsymbol{q})\lt m$ |
-| $\boldsymbol{x}(t),\ t\in[t_0,t_f]$ | task trajectory |
-| $\mathcal{O},\ \sigma_{\mathrm{safe}}$ | obstacle set and safety margin |
-| $d(\boldsymbol{q},\mathcal{O})$ | robot-body clearance |
+| $𝒬,\ 𝒒\inℝ^{n}$ | configuration space and a joint configuration |
+| $𝒬_{\mathrm{adm}}$ | admissible set imposed by the joint limits |
+| $f,\ 𝐉(𝒒)$ | forward kinematics map and its Jacobian |
+| $𝐍(𝒒)$ | orthonormal basis of $\ker𝐉(𝒒)$ |
+| $L_m$ | singular variety, where $\mathrm{rank}\ 𝐉(𝒒)\lt m$ |
+| $𝒙(t),\ t\in[t_0,t_f]$ | task trajectory |
+| $𝒪,\ \sigma_{\mathrm{safe}}$ | obstacle set and safety margin |
+| $d(𝒒,𝒪)$ | robot-body clearance |
 
 ### Topological level
 
 | Symbol | Meaning |
 |:--|:--|
-| $\mathcal{M}_{\boldsymbol{x}}$ | self-motion set, the fiber $f^{-1}(\boldsymbol{x})$ |
-| $M^{(\zeta)}_{\boldsymbol{x}},\ B(\boldsymbol{x})$ | SMM branch $\zeta$ and the number of branches |
-| $\mathcal{D},\ \mathcal{D}^{\mathrm{reg}}$ | STESMM and its regular part |
+| $ℳ_{𝒙}$ | self-motion set, the fiber $f^{-1}(𝒙)$ |
+| $M^{(\zeta)}_{𝒙},\ B(𝒙)$ | SMM branch $\zeta$ and the number of branches |
+| $𝒟,\ 𝒟^{\mathrm{reg}}$ | STESMM and its regular part |
 | $t_c$ | critical time |
 | $\Sigma_{t_c}$ | singular part of the critical fiber |
 | $`\mathrm{MP}_{t_c},\ \mathrm{MP}^{\star}_{t_{c,i}}`$ | manifold portion and its gluing component |
-| $\mathcal{C},\ \mathfrak{c}$ | C-bundle and C-bundle chain |
-| $\mathcal{C}_{\mathrm{chain}}$ | geometric realization of a C-bundle chain |
+| $𝒞,\ 𝔠$ | C-bundle and C-bundle chain |
+| $𝒞_{\mathrm{chain}}$ | geometric realization of a C-bundle chain |
 | $G=(V,E)$ | C-bundle DAG |
 | $V_{\mathrm{src}},\ V_{\mathrm{snk}}$ | source and sink C-bundle sets |
-| $\mathcal{P},\ L$ | set of feasible C-bundle chains and their number $L=\lvert\mathcal{P}\rvert$ |
+| $𝒫,\ L$ | set of feasible C-bundle chains and their number $L=\vert 𝒫\vert$ |
 
 ### Discretization
 
@@ -56,14 +56,14 @@ Abbreviations: SMM, self-motion manifold; STESMM, stratified time-extended self-
 
 | Symbol | Meaning |
 |:--|:--|
-| $\mathcal{N},\ \mathcal{N}^{(\ell)}$ | C-bundle chain manifold, the product of the time-ordered SMM branches $M_{i,h}$; that of chain $\ell$ |
-| $\widetilde{\mathcal{N}}$ | enlarged domain of the convergence analysis (Section IV-E4) |
-| $\mathbf{M}(\boldsymbol{q}),\ \epsilon$ | mass matrix of the null-space-aligned metric and its regularization parameter |
-| $\mathcal{J},\ \mathcal{J}_m,\ \mathcal{J}^{\ast}$ | cost, manipulability cost, and near-optimal cost |
-| $\boldsymbol{\varphi},\ \mathbf{V},\ \mathbf{D}$ | stacked joint configurations, velocity operator, and first-difference matrix |
-| $\mathrm{grad}\ \mathcal{J},\ \mathrm{Hess}\ \mathcal{J}$ | Riemannian gradient and Hessian |
+| $𝒩,\ 𝒩^{(\ell)}$ | C-bundle chain manifold, the product of the time-ordered SMM branches $M_{i,h}$; that of chain $\ell$ |
+| $\widetilde{𝒩}$ | enlarged domain of the convergence analysis (Section IV-E4) |
+| $𝐌(𝒒),\ \epsilon$ | mass matrix of the null-space-aligned metric and its regularization parameter |
+| $𝒥,\ 𝒥_m,\ 𝒥^{\ast}$ | cost, manipulability cost, and near-optimal cost |
+| $𝝋,\ 𝐕,\ 𝐃$ | stacked joint configurations, velocity operator, and first-difference matrix |
+| $\mathrm{grad}\ 𝒥,\ \mathrm{Hess}\ 𝒥$ | Riemannian gradient and Hessian |
 | $`R_x,\ \mathrm{Proj}_{M_{i,h}}`$ | retraction and projection onto SMM branch $M_{i,h}$ |
-| $x_\nu,\ \boldsymbol{\eta}_\nu$ | iterate $\nu$ and its step |
+| $x_\nu,\ 𝜼_\nu$ | iterate $\nu$ and its step |
 | $\Delta,\ \Delta_\nu,\ \bar{\Delta},\ \Delta_0,\ \Delta_{\min}$ | trust-region radius (generic and at iterate $\nu$), its maximum, initial value, and minimum |
 | $\rho_\nu,\ \rho'$ | ratio of actual to predicted decrease and acceptance threshold |
 | $\delta_q$ | per-time-index null-space displacement that sets $\bar{\Delta}=\delta_q\sqrt{kr}$ |
